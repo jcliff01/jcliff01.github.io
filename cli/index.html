@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14201f">
 <meta name="description" content="Explore Jake's engineering portfolio through a browser terminal.">
 <title>Jake / CLI Portal</title>
-<link rel="icon" type="image/svg+xml" href="/pe1-mark.svg?v=pine">
+<link rel="icon" type="image/svg+xml" href="/prompt-mark.svg?v=1">
 <style>
 :root{color-scheme:dark;--bg:#14201f;--panel:#1c2927;--line:#3a4b46;--text:#ebeee7;--quiet:#b4c2b9;--accent:#a4d8c3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
@@ -21,7 +21,8 @@ input{flex:1;min-width:0;width:0;background:transparent;color:var(--text);font:i
 #command{appearance:none;outline:none;box-shadow:none;caret-color:var(--accent)}
 #output{max-height:min(52vh,450px);overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
 .entry{margin:0 0 15px}.entry p,.entry ul,.entry dl{margin:3px 0 0}.entry ul{padding-left:24px}
-.entry dl{white-space:normal}.entry dt{color:var(--accent)}.entry dd{margin:0 0 7px}
+.entry dl{white-space:normal}.entry dt{color:var(--accent)}
+.cmd{font:inherit;color:var(--accent);background:none;border:0;padding:4px 0;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.cmd:hover{color:var(--text)}.entry dd{margin:0 0 7px}
 </style>
 </head>
 <body>
@@ -29,7 +30,7 @@ input{flex:1;min-width:0;width:0;background:transparent;color:var(--text);font:i
 <header><h1>Jake / CLI Portal</h1><a href="/">Main site</a></header>
 <section class="terminal" aria-label="Portfolio terminal">
 <p class="intro">Principal engineer · Infrastructure, communications, and automation.</p>
-<p class="intro">Type <strong>help</strong> or <strong>?</strong> and press Enter.</p>
+<p class="intro">Type a command and press Enter, or select one from the list.</p>
 <div id="output" role="log" aria-label="Terminal output" aria-live="polite"></div>
 <form id="terminal-form">
 <label class="prompt" for="command">guest@jcliff01:~$</label>
@@ -52,7 +53,7 @@ const commands = new Map([
     ["Agent Mon", "Cross-platform Cisco Finesse connectivity diagnostics prototype.", "https://github.com/jcliff01/agent-mon"],
     ["CUBE CDR Reader", "Cross-platform tool for searching Cisco CUBE call accounting records.", "https://github.com/jcliff01/CUBE-CDR-Reader"],
     ["VoipStudio", "Windows desktop and command-line tools for inspecting VoIP signaling in packet captures. Conceived and created by Bastian74, a coworker Jake follows on GitHub. Jake uses this tool.", "https://github.com/jcliff01/VoipStudio"],
-    ["RTMT Plus", "Early-stage tool for searching Cisco CUCM RTMT logs and correlating events across nodes.", "https://github.com/jcliff01/RTMT-Plus"],
+    ["RTMT Plus", "Searches downloaded Cisco CUCM trace collections with text and regex queries, time-range filters, and CSV or JSONL export.", "https://github.com/jcliff01/RTMT-Plus"],
     ["CubeScope", "C# source snapshot for Cisco CUBE log and call-record analysis. Conceived and created by Bastian74, a coworker Jake follows on GitHub. Jake uses this tool.", "https://github.com/jcliff01/CUBEScape"],
     ["Genesys Cloud WebRTC Phone", "Single-call browser phone prototype for signed-in Genesys Cloud users.", "https://github.com/jcliff01/WebRTC-dev"],
     ["Genesys Cloud OAuth Connector", "Node.js module for adding Genesys Cloud OAuth to a website backend.", "https://github.com/jcliff01/oauth-connector"],
@@ -67,7 +68,7 @@ function element(tag, text) {
   node.textContent = text;
   return node;
 }
-function run(raw) {
+function run(raw, remember = true) {
   const command = raw.trim().toLowerCase();
   if (!command) {
     const line = element("div", "guest@jcliff01:~$");
@@ -76,9 +77,11 @@ function run(raw) {
     output.scrollTop = output.scrollHeight;
     return;
   }
-  history.push(raw.trim());
-  historyPosition = history.length;
-  draft = "";
+  if (remember) {
+    history.push(raw.trim());
+    historyPosition = history.length;
+    draft = "";
+  }
   if (command === "clear") {
     output.replaceChildren();
     return;
@@ -91,9 +94,15 @@ function run(raw) {
   if (command === "help" || command === "?") {
     const list = element("dl", "");
     for (const [name, [description]] of commands) {
-      list.append(element("dt", name), element("dd", description));
+      const term = element("dt", "");
+      const button = element("button", name);
+      button.type = "button";
+      button.className = "cmd";
+      button.addEventListener("click", () => run(name));
+      term.append(button);
+      list.append(term, element("dd", description));
     }
-    entry.append(list, element("p", "Tab completes a unique command. ↑ and ↓ recall commands."));
+    entry.append(list, element("p", "Select a command or type it. Tab completes a unique command. ↑ and ↓ recall commands."));
   } else {
     const result = commands.get(command)?.[1];
     if (Array.isArray(result)) {
@@ -140,6 +149,8 @@ input.addEventListener("keydown", event => {
     historyPosition + (event.key === "ArrowUp" ? -1 : 1)));
   input.value = history[historyPosition] ?? draft;
 });
+run("help", false);
+output.scrollTop = 0;
 if (window.matchMedia("(pointer: fine)").matches) {
   input.focus({preventScroll: true});
 }
