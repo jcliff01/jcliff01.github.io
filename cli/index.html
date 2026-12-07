@@ -30,7 +30,7 @@ input{flex:1;min-width:0;width:0;background:transparent;color:var(--text);font:i
 <header><h1>Jake / CLI Portal</h1><a href="/">Main site</a></header>
 <section class="terminal" aria-label="Portfolio terminal">
 <p class="intro">Principal engineer · Infrastructure, communications, and automation.</p>
-<p class="intro">Type a command and press Enter, or select one from the list.</p>
+<p class="intro">Type <strong>help</strong> or <strong>?</strong> and press Enter.</p>
 <div id="output" role="log" aria-label="Terminal output" aria-live="polite"></div>
 <form id="terminal-form">
 <label class="prompt" for="command">guest@jcliff01:~$</label>
@@ -149,8 +149,6 @@ input.addEventListener("keydown", event => {
     historyPosition + (event.key === "ArrowUp" ? -1 : 1)));
   input.value = history[historyPosition] ?? draft;
 });
-run("help", false);
-output.scrollTop = 0;
 if (window.matchMedia("(pointer: fine)").matches) {
   input.focus({preventScroll: true});
 }
