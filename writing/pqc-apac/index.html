@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f3">
+<meta name="description" content="Case study: planning a post-quantum cryptography migration for an enterprise contact center serving Asia Pacific, mapped to MAS, HKMA, ASD, NIS, CERT-In, NCO and Vietnam deadlines.">
+<title>Quantum-safe voice: a PQC migration plan for Asia Pacific | Jake</title><link rel="icon" type="image/svg+xml" href="/prompt-mark.svg?v=1">
+<style>
+:root{--ink:#203938;--muted:#536461;--blue:#306965;--line:#dbe2db;--bg:#f8f8f3;--warn:#b7791f;--alert:#b83a3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fbfaf6;font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}a:focus-visible{outline:3px solid #488579;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}header nav{width:min(1080px,calc(100% - 40px));margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 1.05rem ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--ink);text-decoration:none;white-space:nowrap}.brand img{width:34px;height:34px;border-radius:5px}.brand b{color:var(--blue);font-weight:700}
+header nav>a:last-child{font-size:.92rem;color:var(--muted);text-decoration:none}
+article{width:min(780px,calc(100% - 40px));margin:auto;padding:56px 0 80px}
+.eyebrow{color:var(--blue);font-weight:750;font-size:.78rem;text-transform:uppercase;letter-spacing:.13em}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;letter-spacing:-.045em;margin:14px 0 16px}
+h2{font-size:clamp(1.45rem,3vw,1.85rem);letter-spacing:-.03em;line-height:1.25;margin:56px 0 14px}
+h3{font-size:1.1rem;margin:28px 0 8px}
+.dek{font-size:1.18rem;color:#415b58;margin:0}
+.meta{color:var(--muted);font-size:.88rem;margin:18px 0 0;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.tldr{background:white;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:20px 24px;margin:32px 0}
+.tldr h2{margin:0 0 8px;font-size:1.05rem;letter-spacing:0}.tldr ul{margin:0;padding-left:20px}.tldr li{margin:6px 0}
+.note{font-size:.88rem;color:var(--muted)}
+.callout{background:#10201f;color:#d7e6df;border-radius:12px;padding:20px 24px;margin:26px 0}.callout strong{color:#7fd6a4}.callout code{background:#2b4a47;color:#fff}
+.scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:white}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.45;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--bg);font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-hi{background:#f9dcdc;color:#8a2626}.t-md{background:#fbecd2;color:#7a4c0c}.t-lo{background:#dcefe3;color:#1f5a3a}
+figure{margin:26px 0}figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.step{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.step b{display:block;color:var(--blue);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}.step span{font-size:.9rem;color:var(--muted)}
+.check{list-style:none;padding:0}.check li{position:relative;padding:6px 0 6px 30px}.check li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:2px solid var(--blue);border-radius:4px}
+code{font:.88em ui-monospace,Consolas,monospace;background:#eef2ec;padding:1px 5px;border-radius:4px}
+.sources{font-size:.86rem;color:var(--muted)}.sources li{margin:4px 0;overflow-wrap:anywhere}
+.back{display:inline-block;margin-top:40px;font-weight:650}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem}footer div{width:min(780px,calc(100% - 40px));margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><nav aria-label="Main navigation"><a class="brand" href="/"><img src="/prompt-mark.svg?v=1" alt="" width="34" height="34"><span>jake@systems<b>:~$</b></span></a><a href="/#writing">← All writing</a></nav></header>
+<main><article>
+<div class="eyebrow">Case study · Post-quantum cryptography · Asia Pacific</div>
+<h1>Quantum-safe voice: a migration plan for a contact center serving Asia Pacific</h1>
+<p class="dek">Regulators across the region have stopped asking <em>whether</em> to move to post-quantum cryptography and started setting dates. Here is what that means for an enterprise voice platform, and a plan that meets the earliest deadlines without rebuilding everything at once.</p>
+<p class="meta">By Jake · December 2026 · About 12 minutes · Regulatory status checked 10 December 2026</p>
+
+<section class="tldr" aria-labelledby="tldr"><h2 id="tldr">Key points</h2><ul>
+<li><strong>The real deadline is 2030.</strong> Singapore (critical systems), Hong Kong, and Australia all point at 2030. South Korea’s critical public systems follow in 2031. Japan and Vietnam aim for 2035.</li>
+<li><strong>Voice has a hidden weak point.</strong> With SDES-keyed SRTP, the media key travels inside the TLS-protected SIP message. If someone records the traffic today and breaks that one TLS key exchange later, they recover both the signaling and the audio.</li>
+<li><strong>Do key exchange first, signatures second.</strong> Recorded traffic can be decrypted years from now, but a forged signature only works while a certificate is still trusted. So confidentiality comes first.</li>
+<li><strong>Buying decisions are now crypto decisions.</strong> Desk phones, SBCs, and HSMs bought in 2027 will probably still be running in 2034, so post-quantum support has to be in the RFP.</li>
+</ul></section>
+
+<h2>The scenario</h2>
+<p>This is an <strong>illustrative composite</strong>, not a client engagement. A regional contact center operation handles customer calls for banks and insurers in Singapore, Hong Kong, Vietnam, and Australia. Agents work in Genesys Cloud CX using WebRTC softphones, and some sites still have Cisco desk phones. Session border controllers (SBCs) connect each country to its local carrier over SIP/TLS. Calls are recorded and kept for several years to meet each market’s financial-conduct rules.</p>
+<p>The regional CISO asks a simple question: <em>“Which of our regulators has set a quantum deadline, and what do we have to change first?”</em></p>
+
+<h2>Why voice is a “harvest now, decrypt later” target</h2>
+<p>Post-quantum risk comes down to time. If data must stay confidential for longer than it will take an attacker to get a cryptographically relevant quantum computer (or an equivalent break), anything recorded today is already exposed. Contact centers keep exactly this kind of long-lived, sensitive data: account details read aloud, identity checks, disputes, and complaints.</p>
+<div class="callout"><strong>The SDES chain.</strong> In many enterprise and carrier deployments, SRTP media keys are sent in the SDP <code>a=crypto</code> line of the SIP INVITE (SDES, RFC 4568). That line is protected only by the SIP/TLS session, and today the TLS key exchange is ECDHE. An attacker who copies both the SIP/TLS and the SRTP packets, and later recovers that one ECDHE secret, can read the INVITE, take the SRTP master key, and decrypt the call audio. One classical key exchange protects both signaling and media, so upgrading it to a hybrid post-quantum exchange protects both.</div>
+<p>Symmetric encryption is a smaller problem. AES-encrypted recordings at rest only need AES-256 for long-lived data. The risk there is how the AES keys are wrapped and delivered, usually with RSA or ECDH in a key-management service or HSM, and that has to go into the inventory.</p>
+
+<h2>What the regulators have said</h2>
+<p>Each jurisdiction covers a different audience, so a multinational operation needs to know which ones apply to which systems.</p>
+<figure>
+<svg viewBox="0 0 760 380" role="img" aria-labelledby="tl-t tl-d" style="width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:12px">
+<title id="tl-t">Post-quantum deadlines by jurisdiction, 2026 to 2035</title>
+<desc id="tl-d">Timeline. Singapore MAS: plans by end-2027, critical systems by end-2030, all by end-2034. Hong Kong HKMA: full readiness by 2030. Australia ASD: stop traditional asymmetric crypto by end-2030. United States: key establishment end-2030, signatures end-2031. South Korea NIS: critical systems 2031. India: critical infrastructure 2029, enterprise-wide 2033. Japan NCO: government 2035. Vietnam: critical information systems by 2035.</desc>
+<g font-size="12" fill="#536461">
+<!-- axis: x = 150 + (Y-2026)*64 marks the END of year Y; x=150 is now (Dec 2026) -->
+<g stroke="#dbe2db">
+<line x1="150" y1="30" x2="150" y2="345"/><line x1="214" y1="30" x2="214" y2="345"/><line x1="278" y1="30" x2="278" y2="345"/><line x1="342" y1="30" x2="342" y2="345"/><line x1="406" y1="30" x2="406" y2="345"/><line x1="470" y1="30" x2="470" y2="345"/><line x1="534" y1="30" x2="534" y2="345"/><line x1="598" y1="30" x2="598" y2="345"/><line x1="662" y1="30" x2="662" y2="345"/><line x1="726" y1="30" x2="726" y2="345"/>
+</g>
+<rect x="374" y="30" width="64" height="315" fill="#b83a3a" opacity=".06"/>
+<text x="406" y="22" text-anchor="middle" fill="#b83a3a" font-weight="700">2030 cluster</text>
+<g text-anchor="middle"><text x="150" y="365">Now</text><text x="214" y="365">27</text><text x="278" y="365">28</text><text x="342" y="365">29</text><text x="406" y="365">2030</text><text x="470" y="365">31</text><text x="534" y="365">32</text><text x="598" y="365">33</text><text x="662" y="365">34</text><text x="726" y="365">2035</text></g>
+<g fill="#203938" font-weight="650"><text x="10" y="60">Singapore (MAS)</text><text x="10" y="98">Hong Kong (HKMA)</text><text x="10" y="136">Australia (ASD)</text><text x="10" y="174">United States</text><text x="10" y="212">South Korea (NIS)</text><text x="10" y="250">India</text><text x="10" y="288">Japan (NCO)</text><text x="10" y="326">Vietnam</text></g>
+</g>
+<g stroke-width="6" stroke-linecap="round" stroke="#306965" opacity=".35"><line x1="150" y1="56" x2="662" y2="56"/><line x1="150" y1="94" x2="406" y2="94"/><line x1="150" y1="132" x2="406" y2="132"/><line x1="150" y1="170" x2="470" y2="170"/><line x1="150" y1="208" x2="470" y2="208"/><line x1="150" y1="246" x2="598" y2="246"/><line x1="150" y1="284" x2="726" y2="284"/><line x1="150" y1="322" x2="726" y2="322"/></g>
+<g font-size="11" fill="#203938">
+<circle cx="214" cy="56" r="7" fill="#b7791f"/><text x="214" y="44" text-anchor="middle">plans</text>
+<circle cx="406" cy="56" r="7" fill="#b83a3a"/><text x="406" y="44" text-anchor="middle">critical</text>
+<circle cx="662" cy="56" r="7" fill="#306965"/><text x="682" y="60">all</text>
+<circle cx="406" cy="94" r="7" fill="#b83a3a"/><text x="426" y="98">full readiness</text>
+<circle cx="406" cy="132" r="7" fill="#b83a3a"/><text x="426" y="136">stop RSA/ECC</text>
+<circle cx="406" cy="170" r="7" fill="#b83a3a"/><text x="406" y="158" text-anchor="middle">key exch.</text>
+<circle cx="470" cy="170" r="7" fill="#b7791f"/><text x="490" y="174">signatures</text>
+<circle cx="470" cy="208" r="7" fill="#b83a3a"/><text x="490" y="212">critical systems</text>
+<circle cx="342" cy="246" r="7" fill="#b7791f"/><text x="342" y="234" text-anchor="middle">CII</text>
+<circle cx="598" cy="246" r="7" fill="#306965"/><text x="618" y="250">enterprise</text>
+<circle cx="726" cy="284" r="7" fill="#306965"/><text x="706" y="272" text-anchor="end">government</text>
+<circle cx="726" cy="322" r="7" fill="#306965"/><text x="706" y="310" text-anchor="end">critical info systems</text>
+</g>
+</svg>
+<figcaption>Each tick marks the end of that year. Bars run from today to each jurisdiction’s last milestone. The US is shown for reference because many APAC multinationals already follow NIST and NSA guidance.</figcaption>
+</figure>
+
+<div class="scroll"><table>
+<thead><tr><th>Jurisdiction</th><th>Who it applies to</th><th>Key dates</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>Singapore</strong> · MAS</td><td>Financial institutions</td><td>Migration plan by 31 Dec 2027; critical systems by end-2030; everything else by end-2034</td><td>Proposed circular; consultation closed 23 Nov 2026. Supervisory expectations, not law, but deviations must be documented</td></tr>
+<tr><td><strong>Hong Kong</strong> · HKMA</td><td>Banks (authorized institutions)</td><td>Full quantum readiness by 2030. Sector scored 2.3 of 10 on the first Quantum Preparedness Index (Jul 2026)</td><td>Supervisory target; PQC Toolkit with HKUST released Nov 2026</td></tr>
+<tr><td><strong>Australia</strong> · ASD</td><td>Government; recommended for all organizations</td><td>Stop using traditional asymmetric crypto (RSA, ECDH, ECDSA) by end-2030</td><td>ISM guidance, using the LATICE transition framework</td></tr>
+<tr><td><strong>South Korea</strong> · NIS</td><td>Government and public critical systems</td><td>Critical systems by 2031 (moved forward from 2035)</td><td>Draft standards and guidebook Nov 2026; final versions expected first half of 2027</td></tr>
+<tr><td><strong>India</strong> · DST, CERT-In, RBI</td><td>Critical infrastructure, enterprises, financial sector</td><td>Critical infrastructure by 2029; enterprise-wide by 2033</td><td>National roadmap; CERT-In critical advisory asks for time-bound plans; RBI expert committee on a cryptography bill of materials</td></tr>
+<tr><td><strong>Japan</strong> · NCO</td><td>Government agencies</td><td>Migration complete by 2035; roadmap due in fiscal 2026</td><td>Interim report; expected to spill over to critical infrastructure</td></tr>
+<tr><td><strong>Vietnam</strong> · Government Cipher Committee</td><td>Critical information systems</td><td>Quantum-resistant scheme for 2026–2035 (Decision 125/QĐ-TTg); all critical systems by 2035</td><td>Three draft national standards (Oct 2026): ML-KEM, ML-DSA, and the domestic HB-PQSign</td></tr>
+<tr><td><em>United States</em> · NSA, EO 14412</td><td>National security and federal systems</td><td>Key establishment by end-2030; signatures by end-2031</td><td>NSA advisory (2 Dec 2026): accelerate now, citing AI-assisted cryptanalysis</td></tr>
+</tbody></table></div>
+<p class="note">Two regional details matter for vendors and multinationals. South Korea and Vietnam each list domestic algorithms alongside the NIST standards. A platform sold into those public sectors may need to support more than ML-KEM and ML-DSA, so being able to swap algorithms (crypto-agility) is a requirement, not a bonus.</p>
+
+<h2>Step 1: find where cryptography sits</h2>
+<p>Every regulator above asks for the same first step: an inventory of where public-key cryptography is used. India’s RBI calls it a cryptography bill of materials (CBOM). For a voice platform, the inventory looks like this:</p>
+<div class="scroll"><table>
+<thead><tr><th>Component</th><th>Public-key crypto today</th><th>Harvest-now risk</th><th>Path to post-quantum</th></tr></thead>
+<tbody>
+<tr><td>SIP trunks (SBC ↔ carrier)</td><td>TLS 1.2/1.3, ECDHE; RSA/ECDSA certs</td><td><span class="tag t-hi">High</span></td><td>Hybrid X25519+ML-KEM-768 in TLS 1.3 on SBCs and carrier interconnects. Interop testing with each carrier</td></tr>
+<tr><td>SRTP media (SDES)</td><td>None of its own; inherits SIP/TLS</td><td><span class="tag t-hi">High</span></td><td>Fixed by upgrading the SIP/TLS key exchange. Make sure no trunk falls back to plain TCP/UDP SIP</td></tr>
+<tr><td>WebRTC agent desktops</td><td>DTLS-SRTP (ECDHE); HTTPS to the CCaaS platform</td><td><span class="tag t-hi">High</span></td><td>HTTPS: modern browsers already use hybrid key exchange by default. DTLS: check vendor and browser roadmaps</td></tr>
+<tr><td>Recordings and transcripts at rest</td><td>AES; keys wrapped by RSA/ECDH in KMS/HSM</td><td><span class="tag t-hi">High</span></td><td>AES-256; post-quantum key wrapping in KMS/HSM; re-wrap old archives</td></tr>
+<tr><td>Site links, SD-WAN, remote access</td><td>IPsec/IKEv2, TLS VPN</td><td><span class="tag t-md">Medium</span></td><td>Hybrid ML-KEM in IKEv2; post-quantum-capable firmware at the next refresh</td></tr>
+<tr><td>Desk phones and endpoints</td><td>Factory and locally issued certificates (RSA/EC); signed firmware</td><td><span class="tag t-md">Medium</span></td><td>Mostly a hardware-refresh problem. Ask vendors for post-quantum firmware signing and certificate roadmaps</td></tr>
+<tr><td>CCaaS APIs, OAuth, SSO</td><td>TLS; JWT signatures (RS256/ES256); SAML</td><td><span class="tag t-lo">Lower</span></td><td>Tokens are short-lived, so this is a forgery risk rather than a harvest risk. Follow the IdP and CCaaS roadmaps</td></tr>
+<tr><td>Internal PKI and HSMs</td><td>RSA/ECDSA roots and issuing CAs</td><td><span class="tag t-md">Medium</span></td><td>Plan ML-DSA hierarchies; shorten certificate lifetimes now so rotation becomes routine</td></tr>
+<tr><td>Admin access (SSH)</td><td>ECDH/Ed25519</td><td><span class="tag t-md">Medium</span></td><td>Hybrid key exchange is already in current OpenSSH; enforce it on jump hosts</td></tr>
+</tbody></table></div>
+
+<h2>Step 2: rank by how long the data stays sensitive</h2>
+<p>A practical ordering rule: <strong>confidentiality before authenticity, and long-lived data before short-lived data.</strong> A recorded call from 2026 can be decrypted in 2034. A forged certificate in 2034 only matters if that certificate is still trusted then. That puts SIP trunks, recording key management, and agent media first. PKI and signatures come next, usually tied to hardware refreshes.</p>
+
+<h2>Step 3: a roadmap that meets the earliest deadline</h2>
+<div class="flow">
+<div class="step"><b>2027 H1</b>Governance and inventory<span>Executive owner, CBOM, data-retention map, vendor survey. Ready for MAS’s 2027 plan milestone</span></div>
+<div class="step"><b>2027–28</b>Quick wins<span>Hybrid TLS on web and API edges, AES-256, post-quantum clauses in every RFP, shorter certificate lifetimes</span></div>
+<div class="step"><b>2028–30</b>Critical paths<span>Hybrid TLS on SBC trunks, carrier interop, KMS/HSM key wrapping, IPsec. Meets the 2030 cluster</span></div>
+<div class="step"><b>2030–32</b>Signatures and PKI<span>ML-DSA hierarchies, endpoint refresh. Meets Korea 2031 and US signatures</span></div>
+<div class="step"><b>2032–35</b>Long tail<span>Remaining systems, legacy retirement. Meets MAS 2034, Japan and Vietnam 2035</span></div>
+</div>
+<p>Plan to run <strong>hybrid</strong> (classical plus post-quantum) during the transition rather than switching straight to post-quantum only. Hybrid keeps interop with carriers that haven’t upgraded, and the connection stays secure as long as either algorithm holds. Bankers in the region have already warned that uncoordinated hybrid deployments can break interoperability across shared payment networks, so agree on the hybrid groups with carriers and partners early.</p>
+
+<h2>Questions to ask every voice vendor</h2>
+<ul class="check">
+<li>Which firmware or software version supports hybrid ML-KEM key exchange for SIP/TLS, and for DTLS-SRTP?</li>
+<li>Can the product verify ML-DSA certificate chains? Can it present them?</li>
+<li>Are firmware and software updates signed with a post-quantum or hybrid scheme? From which release?</li>
+<li>Can algorithms be changed by configuration, without a hardware swap (crypto-agility)?</li>
+<li>Can you support national algorithms where a market requires them (e.g., Korea’s KpqC, Vietnam’s HB-PQSign)?</li>
+<li>When does this hardware reach end of support, and does that fall before or after our deadlines?</li>
+<li>Do your logs record the negotiated key-exchange group, so we can prove post-quantum coverage to an auditor?</li>
+</ul>
+
+<h2>What I’d do on Monday</h2>
+<p>Capture a SIP trunk handshake on each SBC and record the negotiated TLS version and key-exchange group. Do the same for the agent desktop. That one spreadsheet answers the CISO’s question, starts the inventory every regulator wants, and usually turns up a trunk still running TLS 1.2 or unencrypted SIP, which is worth fixing now regardless of the quantum timeline.</p>
+<p class="note">This article is an engineering view, not legal advice. Regulatory items above are drafts or guidance in several jurisdictions and will change; check the primary sources before relying on a date.</p>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector">MAS: Consultation Paper on Quantum-Safe Migration Guidance and Timelines (Nov 2026)</a></li>
+<li><a href="https://technode.global/2026/11/16/singapores-quantum-safe-guidance-to-strengthen-banks-resilience-says-moodys/">TechNode Global: MAS milestones for 2027, 2030 and 2034</a></li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/07/20260727-3/">HKMA: Quantum preparedness whitepaper and index (Jul 2026)</a></li>
+<li><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-6/">HKMA: PQC Toolkit with HKUST (Nov 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/secure-design/quantum/planning-for-post-quantum-cryptography">ASD: Planning for post-quantum cryptography</a></li>
+<li><a href="https://www.eweek.com/news/south-korea-post-quantum-cryptography-2031-apac/">eWeek: South Korea moves critical-system deadline to 2031</a></li>
+<li><a href="https://dst.gov.in/quantum-safe-ecosystem-in-india">India DST: Quantum-Safe Ecosystem in India</a></li>
+<li><a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62803">RBI: Q-SAFE expert committee (May 2026)</a></li>
+<li><a href="https://www.dqindia.com/cybersecurity/cert-in-ai-quantum-cryptography-warning-india-12873902">DQ India: CERT-In advisory CIAD-2026-0063</a></li>
+<li><a href="https://pqshield.com/?p=9978">PQShield: Japan’s NCO sets 2035</a></li>
+<li><a href="https://www.vietnam.vn/en/cong-bo-3-du-thao-tieu-chuan-quoc-gia-ve-mat-ma-hau-luong-tu">Chinhphu.vn via Vietnam.vn: three draft national PQC standards (Oct 2026)</a></li>
+<li><a href="https://en.vneconomy.vn/grappling-with-tomorrows-tech-threats.htm">VnEconomy: Decision 125/QĐ-TTg and the 2026–2035 scheme</a></li>
+<li><a href="https://www.encryptionconsulting.com/nsa-pqc-advisory-cnsa-2-0-2027-deadline/">Encryption Consulting: NSA advisory PP-26-4956 (Dec 2026)</a></li>
+<li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST: Post-Quantum Cryptography project (FIPS 203, 204, 205)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4568">RFC 4568: SDP Security Descriptions for media streams (SDES)</a></li>
+</ol>
+<a class="back" href="/#writing">← Back to the portfolio</a>
+</article></main>
+<footer><div>© 2026 Jake. Principal Engineer at C1.</div></footer>
+</body></html>
