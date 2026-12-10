@@ -48,18 +48,15 @@
   }
   function L(href, text) { return { href: href, text: text }; }
 
-  var MENU = ['What does Jake do?', 'Security work', 'PQC case study', 'Send Jake a message'];
+  var MENU = ['What does Jake do?', 'Security work', 'Learning projects', 'Send Jake a message'];
   var TOPICS = ['Job or consulting', 'Question about a project', 'Speaking or writing', 'Something else'];
 
   // ---- FAQ answers ----
   var FAQ = [
     { k: /\b(send|message|contact(?! cent)|e-?mail|reach|hire|hiring|consult\w*|available|availability|job|talk)\b/,
       run: startMessage },
-    { k: /(pqc|quantum|case stud|crypto)/, run: function () {
-      say(['The post-quantum case study maps where cryptography sits in a contact center serving Asia Pacific and turns each regulator’s deadline into a phased plan. ',
-        L('/writing/pqc-apac/', 'Read the case study'), '.'], MENU); } },
     { k: /(secur|picket|netlens|threat|scan|audit)/, run: function () {
-      say(['Two open-source tools: Picket, a daily security probe for Linux networks, and NetLens, a troubleshooting dashboard that keeps history for configs, counters, routes and circuits. ',
+      say(['Two tools: Picket, a daily security probe for Linux networks, and NetLens, a troubleshooting dashboard that keeps history for configs, counters, routes and circuits. ',
         L('#security', 'See security tooling'), '.'], MENU); } },
     { k: /\b(learn\w*|teach\w*|ipv6|rag|raspberry|pi quest|courses?|train\w*)\b/, run: function () {
       say(['Jake builds interactive learning sites: IPv6 Trainer, RAG Explained, and Pi Quest. ', L('#learning', 'See learning projects'), '.'], MENU); } },
@@ -74,7 +71,7 @@
       say(['Jake designs, modernizes and troubleshoots enterprise voice and contact center platforms: Cisco, Avaya and Genesys Cloud CX, SIP trunking, routing and IVR. He also builds diagnostic tools such as RTMT Plus and CUBE CDR Reader. ',
         L('#engineering', 'See selected work'), '.'], MENU); } },
     { k: /(what|who|about|do you|does jake|overview|hello|hi\b|hey)/, run: function () {
-      say('Jake is a Principal Engineer who works on enterprise communications, reliability and automation. Lately that includes security tooling and post-quantum planning. What would you like to know?', MENU); } }
+      say('Jake is a Principal Engineer who works on enterprise communications, reliability and automation. Lately that includes security tooling. What would you like to know?', MENU); } }
   ];
 
   // ---- message flow ----
