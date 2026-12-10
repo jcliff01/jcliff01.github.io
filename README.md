@@ -46,7 +46,7 @@ Supported IT projects while completing high school and university studies.
 
 ## Website
 
-Visit the [portfolio](https://jcliff01.github.io/), open the [interactive CLI](https://jcliff01.github.io/cli/), or read the [post-quantum case study](https://jcliff01.github.io/writing/pqc-apac/). This repository contains the source for all three.
+Visit the [portfolio](https://jcliff01.github.io/) or open the [interactive CLI](https://jcliff01.github.io/cli/). This repository contains the source for both pages.
 
 The contact assistant (`assets/bot.js`) is a scripted, client-side bot. It answers common questions and sends messages through FormSubmit. It has no AI backend and stores nothing.
 
