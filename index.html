@@ -109,16 +109,6 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
         <p>A cross-platform tool for investigating Cisco CUBE calls. Engineers can load accounting logs read-only and narrow a search by calling number, time, disconnect cause, or other call details.</p>
         <a class="project-link" href="https://github.com/jcliff01/CUBE-CDR-Reader">Explore CUBE CDR Reader</a>
       </article>
-      <article class="tile wide">
-        <h3>Tracing a failed call</h3>
-        <p>Each tool answers one question about a call. Used together, they take an engineer from a user's report of a failed call to the cause, whether it was the carrier, the call manager, or the agent's own connection.</p>
-        <ol class="steps">
-          <li><strong>Find.</strong> CUBE CDR Reader locates the call by calling number and time and shows its disconnect cause at the edge.</li>
-          <li><strong>Follow.</strong> RTMT Plus searches the CUCM trace collection for that call ID across the time range to show how the call was signalled and routed.</li>
-          <li><strong>Check the agent.</strong> Agent Mon shows whether the agent's desktop had reachability or latency problems at that moment.</li>
-          <li><strong>Reproduce.</strong> For Genesys Cloud outbound issues, Dialer Diagnostics replays the scenario in the lab with controlled test calls and logs each API call behind it.</li>
-        </ol>
-      </article>
     </div>
   </div>
 </section>
