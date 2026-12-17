@@ -6,9 +6,9 @@ The source of **[jcliff01.github.io](https://jcliff01.github.io/)**, my portfoli
 | --- | --- |
 | ![The portfolio home page](docs/screenshot-site.png) | ![The command-line version after typing about and projects](docs/screenshot-cli.png) |
 
-## Principal Engineer and technology leader
+## Principal Engineer
 
-Technology leader with 20+ years running mission-critical communications, networks and contact centers for Fortune 500 clients. Now also directs an AI-staffed engineering team building security tooling.
+Technology leader with 20+ years of experience in enterprise communications, networking, contact centers, cloud technologies, and technical leadership.
 
 ## Experience
 
