@@ -55,8 +55,8 @@
   var FAQ = [
     { k: /\b(send|message|contact(?! cent)|e-?mail|reach|hire|hiring|consult\w*|available|availability|job|talk)\b/,
       run: startMessage },
-    { k: /(secur|picket|netlens|threat|scan|audit)/, run: function () {
-      say(['Two tools: Picket, a daily security probe for Linux networks, and NetLens, a troubleshooting dashboard that keeps history for configs, counters, routes and circuits. ',
+    { k: /(secur|probe|dashboard|threat|scan|audit)/, run: function () {
+      say(['Two tools: a daily security probe for Linux networks, and a network troubleshooting dashboard that keeps history for configs, counters, routes and circuits. ',
         L('#security', 'See security tooling'), '.'], MENU); } },
     { k: /\b(learn\w*|teach\w*|ipv6|rag|raspberry|pi quest|courses?|train\w*)\b/, run: function () {
       say(['Jake builds interactive learning sites: IPv6 Trainer, RAG Explained, and Pi Quest. ', L('#learning', 'See learning projects'), '.'], MENU); } },
