@@ -119,9 +119,9 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
     <p class="intro">Tools for watching a network day to day: what changed, what looks suspicious, and what needs attention first. Used together, they combine standard network monitoring with intrusion detection. Built on free threat intelligence and runnable on hardware you already own.</p>
     <div class="grid">
       <article class="tile">
-        <h3>Picket</h3>
-        <p>A daily security probe for Linux networks. Each morning it refreshes free threat feeds, snapshots the host and network, compares the result with a known-good baseline, and sends a short OK / WARNING / ALERT report. Checks cover blocklisted connections, new listening ports, unknown devices and possible ARP spoofing, SSH login patterns, pending security updates, and newly exploited vulnerabilities from the CISA KEV catalog.</p>
-        <figure class="shot"><pre class="term" aria-label="Sample Picket report: overall warning, with one new listening port and three pending security updates"><span class="w">⚠ probe01: WARNING</span>
+        <h3>Host security probe</h3>
+        <p>A daily check for Linux networks. Each morning it refreshes free threat feeds, snapshots the host and network, compares the result with a known-good baseline, and sends a short OK / WARNING / ALERT report. Checks cover blocklisted connections, new listening ports, unknown devices and possible ARP spoofing, SSH login patterns, pending security updates, and newly exploited vulnerabilities from the CISA KEV catalog.</p>
+        <figure class="shot"><pre class="term" aria-label="Sample security report: overall warning, with one new listening port and three pending security updates"><span class="w">⚠ probe01: WARNING</span>
 <span class="ok">✓</span> Blocklisted connections: 0 of 14 peers
 <span class="w">⚠</span> New listening ports: tcp/4444 (nc)
 <span class="ok">✓</span> Devices on the network: 9, all known
@@ -130,18 +130,18 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
 <span class="ok">✓</span> CISA KEV: 6 new, none installed</pre><figcaption>Daily report on sample data</figcaption></figure>
       </article>
       <article class="tile">
-        <h3>NetLens</h3>
-        <p>A network troubleshooting dashboard. It collects configs, interface counters, routing tables, and circuit history, keeps every change, and ranks problems worst first, so an engineer can click from a topology map to the CRC errors, drops, BGP resets, or config diff behind an outage. Because it keeps every config version and routing snapshot, it also helps detect intrusions: an unexpected ACL or account change, a new route, a port that came up, or a sudden traffic spike stands out against the history. A built-in sample network with planted faults runs offline in 30 seconds.</p>
-        <figure class="shot"><img src="/assets/netlens-overview.webp" alt="NetLens overview: device, interface, circuit and route-change counts, a problem list ranked by severity, and a topology map coloured by health" width="1200" height="675" loading="lazy"><figcaption>Overview of the sample network</figcaption></figure>
+        <h3>Network troubleshooting dashboard</h3>
+        <p>Collects configs, interface counters, routing tables, and circuit history, keeps every change, and ranks problems worst first, so an engineer can click from a topology map to the CRC errors, drops, BGP resets, or config diff behind an outage. Because it keeps every config version and routing snapshot, it also helps detect intrusions: an unexpected ACL or account change, a new route, a port that came up, or a sudden traffic spike stands out against the history. A built-in sample network with planted faults runs offline in 30 seconds.</p>
+        <figure class="shot"><img src="/assets/network-dashboard-overview.webp" alt="Network dashboard overview: device, interface, circuit and route-change counts, a problem list ranked by severity, and a topology map coloured by health" width="1200" height="675" loading="lazy"><figcaption>Overview of the sample network</figcaption></figure>
       </article>
       <article class="tile wide">
-        <h3>Tracing an intrusion with Picket and NetLens</h3>
-        <p>Picket watches hosts; NetLens watches the network around them. When Picket raises a warning, NetLens shows where the traffic went and what else changed at the same time, alongside the everyday monitoring of errors, drops, and outages.</p>
+        <h3>Tracing an intrusion with both tools</h3>
+        <p>The probe watches hosts; the dashboard watches the network around them. When the probe raises a warning, the dashboard shows where the traffic went and what else changed at the same time, alongside the everyday monitoring of errors, drops, and outages.</p>
         <ol class="steps">
-          <li><strong>Detect.</strong> Picket flags a connection to a blocklisted IP, a new listening port, an unknown device or changed MAC address, or a login from a new IP.</li>
-          <li><strong>Trace.</strong> Search the address in NetLens to see its best route on every device, the interfaces in that subnet, and the edge link or circuit that carries it.</li>
+          <li><strong>Detect.</strong> The probe flags a connection to a blocklisted IP, a new listening port, an unknown device or changed MAC address, or a login from a new IP.</li>
+          <li><strong>Trace.</strong> Search the address in the dashboard to see its best route on every device, the interfaces in that subnet, and the edge link or circuit that carries it.</li>
           <li><strong>Correlate.</strong> Move the routing timeline to the alert time and compare config versions to find unapproved ACL, VLAN, account, or route changes. Check interface charts for unusual traffic.</li>
-          <li><strong>Close out.</strong> Fix the cause, then accept the reviewed state as Picket's new baseline.</li>
+          <li><strong>Close out.</strong> Fix the cause, then accept the reviewed state as the probe's new baseline.</li>
         </ol>
       </article>
       <article class="tile wide">
