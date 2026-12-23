@@ -115,12 +115,12 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
 <section class="section" id="security" aria-labelledby="security-heading">
   <div class="wrap">
     <div class="eyebrow">Security engineering</div>
-    <h2 id="security-heading">Security tooling and architecture</h2>
-    <p class="intro">Tools for watching a network day to day: what changed, what looks suspicious, and what needs attention first. Used together, they combine standard network monitoring with intrusion detection. Built on free threat intelligence and runnable on hardware you already own.</p>
+    <h2 id="security-heading">Security research and architecture</h2>
+    <p class="intro">Independent engineering projects exploring host security, network visibility, and the design of resilient systems.</p>
     <div class="grid">
       <article class="tile">
-        <h3>Host security probe</h3>
-        <p>A daily check for Linux networks. Each morning it refreshes free threat feeds, snapshots the host and network, compares the result with a known-good baseline, and sends a short OK / WARNING / ALERT report. Checks cover blocklisted connections, new listening ports, unknown devices and possible ARP spoofing, SSH login patterns, pending security updates, and newly exploited vulnerabilities from the CISA KEV catalog.</p>
+        <h3>Host security monitoring</h3>
+        <p>Exploring practical ways to identify unexpected changes in Linux environments through baseline comparisons, security checks, and concise reporting.</p>
         <figure class="shot"><pre class="term" aria-label="Sample security report: overall warning, with one new listening port and three pending security updates"><span class="w">⚠ probe01: WARNING</span>
 <span class="ok">✓</span> Blocklisted connections: 0 of 14 peers
 <span class="w">⚠</span> New listening ports: tcp/4444 (nc)
@@ -130,24 +130,18 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
 <span class="ok">✓</span> CISA KEV: 6 new, none installed</pre><figcaption>Daily report on sample data</figcaption></figure>
       </article>
       <article class="tile">
-        <h3>Network troubleshooting dashboard</h3>
-        <p>Collects configs, interface counters, routing tables, and circuit history, keeps every change, and ranks problems worst first, so an engineer can click from a topology map to the CRC errors, drops, BGP resets, or config diff behind an outage. Because it keeps every config version and routing snapshot, it also helps detect intrusions: an unexpected ACL or account change, a new route, a port that came up, or a sudden traffic spike stands out against the history. A built-in sample network with planted faults runs offline in 30 seconds.</p>
+        <h3>Network diagnostics and visibility</h3>
+        <p>Research into correlating network topology, configuration history, routing changes, and interface health to support troubleshooting and identify unusual behavior.</p>
         <figure class="shot"><img src="/assets/network-dashboard-overview.webp" alt="Network dashboard overview: device, interface, circuit and route-change counts, a problem list ranked by severity, and a topology map coloured by health" width="1200" height="675" loading="lazy"><figcaption>Overview of the sample network</figcaption></figure>
       </article>
       <article class="tile wide">
-        <h3>Tracing an intrusion with both tools</h3>
-        <p>The probe watches hosts; the dashboard watches the network around them. When the probe raises a warning, the dashboard shows where the traffic went and what else changed at the same time, alongside the everyday monitoring of errors, drops, and outages.</p>
-        <ol class="steps">
-          <li><strong>Detect.</strong> The probe flags a connection to a blocklisted IP, a new listening port, an unknown device or changed MAC address, or a login from a new IP.</li>
-          <li><strong>Trace.</strong> Search the address in the dashboard to see its best route on every device, the interfaces in that subnet, and the edge link or circuit that carries it.</li>
-          <li><strong>Correlate.</strong> Move the routing timeline to the alert time and compare config versions to find unapproved ACL, VLAN, account, or route changes. Check interface charts for unusual traffic.</li>
-          <li><strong>Close out.</strong> Fix the cause, then accept the reviewed state as the probe's new baseline.</li>
-        </ol>
+        <h3>Security event analysis</h3>
+        <p>Exploring how host and network telemetry can be correlated to understand unexpected changes, assess their impact, and support incident investigation.</p>
       </article>
       <article class="tile wide">
         <p class="kicker">Architecture concept</p>
-        <h3>Post-quantum global home mesh network</h3>
-        <p>A proposed mesh of self-hosted nodes across regions, exploring post-quantum cryptography to protect node-to-node communications. The vendor-neutral design combines network engineering, secure software development, and AI-assisted operations. The goal is to evaluate resilient connectivity, network visibility, controlled access, and automated diagnostics across a distributed home network.</p>
+        <h3>Distributed secure network architecture</h3>
+        <p>A research concept exploring resilient connectivity, controlled access, and post-quantum cryptography for distributed systems.</p>
       </article>
       <article class="tile wide">
         <p class="kicker">Field notes · December 2026</p>
@@ -220,4 +214,4 @@ header nav.wrap{width:min(1600px,calc(100% - 96px));min-height:86px}
 </div>
 <noscript><form class="inquiry" id="inquiry-form" action="https://formsubmit.co/cd7499fab6eb2dbc0af41349c1a1f1a7" method="POST"><input type="hidden" name="_subject" value="New message from Jake’s portfolio"><input type="hidden" name="_captcha" value="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="pair"><label>Your name <input name="name" autocomplete="name" required maxlength="120"></label><label>Email address <input name="email" type="email" autocomplete="email" required maxlength="200"></label></div><label>Your message <textarea name="details" required maxlength="4000"></textarea></label><div class="actions"><button class="btn" type="submit">Send message</button></div><p class="note">FormSubmit delivers your message to Jake by email.</p></form></noscript></div></section>
 </main>
-<footer class="wrap">© <span id="year">2026</span> Jake. Principal Engineer at C1.</footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="/assets/bot.js?v=1" defer></script></body></html>
+<footer class="wrap">© <span id="year">2026</span> Jake. Principal Engineer at C1.</footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script src="/assets/bot.js?v=2" defer></script></body></html>
