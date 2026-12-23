@@ -56,8 +56,8 @@
     { k: /\b(send|message|contact(?! cent)|e-?mail|reach|hire|hiring|consult\w*|available|availability|job|talk)\b/,
       run: startMessage },
     { k: /(secur|probe|dashboard|threat|scan|audit)/, run: function () {
-      say(['Two tools: a daily security probe for Linux networks, and a network troubleshooting dashboard that keeps history for configs, counters, routes and circuits. ',
-        L('#security', 'See security tooling'), '.'], MENU); } },
+      say(['Jake’s independent security research explores host monitoring, network diagnostics, and resilient architecture. ',
+        L('#security', 'See security research'), '.'], MENU); } },
     { k: /\b(learn\w*|teach\w*|ipv6|rag|raspberry|pi quest|courses?|train\w*)\b/, run: function () {
       say(['Jake builds interactive learning sites: IPv6 Trainer, RAG Explained, and Pi Quest. ', L('#learning', 'See learning projects'), '.'], MENU); } },
     { k: /\b(resume|résumé|cv|experience|background|career|education|degree|cert\w*)\b/, run: function () {
@@ -71,7 +71,7 @@
       say(['Jake designs, modernizes and troubleshoots enterprise voice and contact center platforms: Cisco, Avaya and Genesys Cloud CX, SIP trunking, routing and IVR. He also builds diagnostic tools such as RTMT Plus and CUBE CDR Reader. ',
         L('#engineering', 'See selected work'), '.'], MENU); } },
     { k: /(what|who|about|do you|does jake|overview|hello|hi\b|hey)/, run: function () {
-      say('Jake is a Principal Engineer who works on enterprise communications, reliability and automation. Lately that includes security tooling. What would you like to know?', MENU); } }
+      say('Jake is a Principal Engineer who works on enterprise communications, reliability and automation. His independent research also includes security engineering. What would you like to know?', MENU); } }
   ];
 
   // ---- message flow ----
